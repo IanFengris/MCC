@@ -182,6 +182,34 @@
         <Setter Property="SelectionBrush" Value="{StaticResource AccentBrush}"/>
     </Style>
 
+    <Style x:Key="AccountCombo" TargetType="ComboBox">
+        <Setter Property="Foreground" Value="#F1F5F9"/>
+        <Setter Property="Background" Value="#182231"/>
+        <Setter Property="BorderBrush" Value="#3B4B65"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value><Style TargetType="ComboBoxItem">
+                <Setter Property="Foreground" Value="#E4EBF7"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="10,8"/>
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="Row" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#314567"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#294271"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+            </Style></Setter.Value>
+        </Setter>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+            <Grid>
+                <ToggleButton x:Name="Toggle" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Focusable="False" ClickMode="Press">
+                    <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="Surface" CornerRadius="8" Background="#182231" BorderBrush="#3B4B65" BorderThickness="1"><Grid><TextBlock Text="{Binding SelectedItem.Name, RelativeSource={RelativeSource AncestorType=ComboBox}}" TextTrimming="CharacterEllipsis" Margin="12,0,30,0" VerticalAlignment="Center" Foreground="#F1F5F9"/><TextBlock Text="&#x25BE;" Foreground="#A8BCE1" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#263751"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#739DFF"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template>
+                </ToggleButton>
+                <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="None"><Border Background="#182231" BorderBrush="#3B4B65" BorderThickness="1" CornerRadius="8" Padding="4" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxWidth="600"><ScrollViewer MaxHeight="280" CanContentScroll="True" Focusable="False"><ItemsPresenter/></ScrollViewer></Border></Popup>
+                <Border x:Name="FocusRing" CornerRadius="8" BorderThickness="2" IsHitTestVisible="False"/>
+            </Grid><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="FocusRing" Property="BorderBrush" Value="#BFD6FF"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="FilterRadio" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="#D8E3F3"/><Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border x:Name="Circle" Width="17" Height="17" CornerRadius="9" Background="#111925" BorderBrush="#71819C" BorderThickness="1" HorizontalAlignment="Left"><Ellipse x:Name="Dot" Fill="#9EB9FF" Margin="4" Visibility="Collapsed"/></Border><ContentPresenter Grid.Column="1" VerticalAlignment="Center"/><Border x:Name="Focus" Grid.ColumnSpan="2" BorderThickness="1" CornerRadius="4" IsHitTestVisible="False"/></Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Dot" Property="Visibility" Value="Visible"/><Setter TargetName="Circle" Property="BorderBrush" Value="#9EB9FF"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Circle" Property="Background" Value="#314567"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="BorderBrush" Value="#BFD6FF"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/><Setter Property="Cursor" Value="Arrow"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
     <Style x:Key="SlotProgressBar" TargetType="ProgressBar">
         <Setter Property="Background" Value="#2C374B"/>
         <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>

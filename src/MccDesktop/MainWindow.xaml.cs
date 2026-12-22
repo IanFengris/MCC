@@ -350,7 +350,7 @@ public partial class MainWindow : Window
         {
             await s.Payment.ExecuteAsync(recipient,
                 async () => (await WaitForBalanceOperation(s, false)).Balance!.Value,
-                plan => MessageBox.Show($"Konto: {s.Name}\nEmpfänger: {plan.Recipient}\nAuszahlung: ${plan.Amount:N0}\nRestbetrag: ${plan.Remainder:N2}\n\nZahlung wirklich ausführen?", "Auszahlung bestätigen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes,
+                plan => selected == s && MessageBox.Show($"Konto: {s.Name}\nEmpfänger: {plan.Recipient}\nAuszahlung: ${plan.Amount:N0}\nRestbetrag: ${plan.Remainder:N2}\n\nZahlung wirklich ausführen?", "Auszahlung bestätigen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes,
                 () => s.Connected && s.Client.IsRunning && s.Client.SessionId == generation && s.ConnectionGeneration == connectionGeneration && !closing,
                 s.Client.SendAsync,
                 async () => { await WaitForBalanceOperation(s, true); },

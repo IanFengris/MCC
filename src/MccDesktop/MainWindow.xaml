@@ -39,7 +39,7 @@
                 </StackPanel>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-            <ComboBox x:Name="AccountSelector" Width="180" Margin="0,0,8,0" SelectionChanged="AccountChanged" DisplayMemberPath="Name" AutomationProperties.Name="Konto auswählen"/>
+            <ComboBox Style="{StaticResource AccountCombo}" x:Name="AccountSelector" Width="180" Margin="0,0,8,0" SelectionChanged="AccountChanged" DisplayMemberPath="Name" ToolTip="{Binding SelectedItem.Name, ElementName=AccountSelector}" AutomationProperties.Name="Konto auswählen"/>
             <Button x:Name="AddAccountButton" Content="Konto hinzufügen" Click="AddAccountClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
             <Button x:Name="ConnectButton" Content="Verbinden" Click="ConnectClicked"
                     Style="{StaticResource PrimaryButton}" MinWidth="132" VerticalAlignment="Center"/>
@@ -128,10 +128,10 @@
                                 </Border.Background>
                                 <StackPanel>
                                     <TextBlock Text="KONTOSTAND (KANN VERALTET SEIN)" FontSize="10" FontWeight="SemiBold" Foreground="#97A8C0"/>
-                                    <TextBlock x:Name="BalanceText" Text="Unbekannt" FontSize="21" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                                    <TextBlock x:Name="BalanceText" Text="Unbekannt" TextWrapping="Wrap" FontSize="21" FontWeight="SemiBold" Margin="0,5,0,0"/>
                                     <TextBlock Text="EMPFÄNGER" FontSize="10" FontWeight="SemiBold" Foreground="#97A8C0" Margin="0,14,0,6"/>
                                     <TextBox x:Name="PayoutRecipientInput" Style="{StaticResource FieldTextBox}" AutomationProperties.Name="Empfänger für Auszahlung" ToolTip="Minecraft-Spielername"/>
-                                    <Button x:Name="PayoutButton" Content="Alles auszahlen" Click="PayoutClicked" Style="{StaticResource SecondaryButton}" Margin="0,8,0,0"/>
+                                    <Button x:Name="PayoutButton" Content="Alles auszahlen" Click="PayoutClicked" Style="{StaticResource PrimaryButton}" Margin="0,8,0,0"/>
                                     <TextBlock x:Name="PayoutStatus" Text="Auszahlung noch nicht verfügbar" TextWrapping="Wrap" Foreground="#AAB8CD" FontSize="11" Margin="0,6,0,0"/>
                                     <Button x:Name="BalanceButton" Content="Guthaben abfragen" ToolTip="Bei Zeitüberschreitung oder unklarer Antwort bitte trennen und erneut verbinden." Click="BalanceClicked" Style="{StaticResource SecondaryButton}" Margin="0,8,0,0"/>
                                 </StackPanel>
@@ -155,8 +155,8 @@
                             <ProgressBar x:Name="SlotsProgress" Maximum="35" Height="7" Margin="0,0,0,18"
                                          AutomationProperties.Name="Belegte Verkaufsplätze"/>
                             <TextBlock Text="VERKAUFSFILTER" FontSize="10" FontWeight="Bold" Foreground="#8392AA" Margin="0,0,0,7"/>
-                            <RadioButton x:Name="SellAllItems" GroupName="ItemFilter" Content="Alle Items verkaufen" IsChecked="True" Margin="0,0,0,8"/>
-                            <RadioButton x:Name="SellSelectedItems" GroupName="ItemFilter" Content="Nur ausgewählte Items" Margin="0,0,0,8"/>
+                            <RadioButton Style="{StaticResource FilterRadio}" x:Name="SellAllItems" GroupName="ItemFilter" Content="Alle Items verkaufen" IsChecked="True" Margin="0,0,0,8"/>
+                            <RadioButton Style="{StaticResource FilterRadio}" x:Name="SellSelectedItems" GroupName="ItemFilter" Content="Nur ausgewählte Items" Margin="0,0,0,8"/>
                             <TextBox x:Name="ItemFilterInput" Style="{StaticResource FieldTextBox}" ToolTip="ItemType-Namen, z. B. Diamond Emerald" AutomationProperties.Name="Ausgewählte ItemType-Namen"/>
                             <TextBlock Text="Änderungen gelten erst nach Filter übernehmen. Nach jedem Laden erneut übernehmen und Vorschau ausführen." TextWrapping="Wrap" Foreground="#AAB8CD" FontSize="11" Margin="0,6,0,8"/>
                             <Button x:Name="ApplyItemsButton" Content="Filter übernehmen" Click="ApplyItemsClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,0,14"/>
