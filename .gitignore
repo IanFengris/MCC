@@ -1,0 +1,32 @@
+# build output (binaries and PDBs embed local user paths)
+**/bin/
+**/obj/
+.vs/
+*.user
+artifacts/
+*.exe
+*.dll
+*.pdb
+*.zip
+/*.deps.json
+/*.runtimeconfig.json
+
+# MCC config, login and session data
+*.ini
+*.cache
+SessionCache/
+logs/
+*.log
+*.txt
+*.db
+lua_modules/
+
+# app data: account folders and payment recipients
+MccDesktop.accounts.json
+MccDesktop.recipients.json
+
+# local tooling and backups
+.github/modernize/
+.claude/settings.local.json
+*.original
+.env
