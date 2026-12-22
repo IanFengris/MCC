@@ -30,3 +30,6 @@ MccDesktop.recipients.json
 .claude/settings.local.json
 *.original
 .env
+
+# the shareable portable build (checked: no personal data)
+!MCC-Desktop-Friend-Portable.zip
